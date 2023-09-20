@@ -12,7 +12,7 @@ namespace EFCoreClassAugust2023.Models
     internal class Subject
     {
         public int Id { get; set; }
-        [StringLength(5)]
+        [StringLength(10)]
         public string Code { get; set; } = null!;
         [StringLength(100)]
         public string Title { get; set; } = null!;

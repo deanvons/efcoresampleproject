@@ -41,6 +41,26 @@ namespace EFCoreClassAugust2023.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Professor");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Field = "Monopoly",
+                            Name = "William Fences"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Field = "High voltage electricity",
+                            Name = "Arvid Strøm"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Field = "Soldering while skydiving",
+                            Name = "Anne Hansen"
+                        });
                 });
 
             modelBuilder.Entity("EFCoreClassAugust2023.Models.Project", b =>
@@ -65,6 +85,44 @@ namespace EFCoreClassAugust2023.Migrations
                         .IsUnique();
 
                     b.ToTable("Project");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            StudentId = 1,
+                            Title = "Automating your life in 3 easy steps"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            StudentId = 2,
+                            Title = "How to build a technology empire"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            StudentId = 3,
+                            Title = "Powering the new age"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            StudentId = 5,
+                            Title = "Predicting the weather on Mars"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            StudentId = 7,
+                            Title = "Classifying Deep Learning classifiers"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            StudentId = 8,
+                            Title = "Can we make safe bets? An analysis of card counting"
+                        });
                 });
 
             modelBuilder.Entity("EFCoreClassAugust2023.Models.Student", b =>
@@ -99,14 +157,58 @@ namespace EFCoreClassAugust2023.Migrations
                         new
                         {
                             Id = 1,
-                            Dob = new DateTime(2023, 9, 18, 14, 15, 59, 222, DateTimeKind.Local).AddTicks(8519),
-                            Name = "Bobby"
+                            Dob = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Ola Nordmann",
+                            ProfessorId = 1
                         },
                         new
                         {
                             Id = 2,
                             Dob = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Alice"
+                            Name = "Emma Hansen",
+                            ProfessorId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Dob = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Olivia Nordmann",
+                            ProfessorId = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Dob = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Lucas Olsen",
+                            ProfessorId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Dob = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Askel Nilsen",
+                            ProfessorId = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Dob = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Frida Kristiansen",
+                            ProfessorId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Dob = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Ingrid Johansen",
+                            ProfessorId = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Dob = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Jakob Andersen",
+                            ProfessorId = 3
                         });
                 });
 
@@ -120,8 +222,8 @@ namespace EFCoreClassAugust2023.Migrations
 
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasMaxLength(5)
-                        .HasColumnType("nvarchar(5)");
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<int?>("ProfessorId")
                         .HasColumnType("int");
@@ -141,30 +243,107 @@ namespace EFCoreClassAugust2023.Migrations
                         new
                         {
                             Id = 1,
-                            Code = "ABCDE",
-                            Title = "Learning to cry in the shower"
+                            Code = "ONT4001",
+                            ProfessorId = 1,
+                            Title = "Advanced Programming"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "ELEC1001",
+                            ProfessorId = 2,
+                            Title = "Electroboom"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "SKY2003",
+                            ProfessorId = 3,
+                            Title = "Tig Welding for astronauts"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "AGED4320",
+                            ProfessorId = 2,
+                            Title = "Research Methodologies for Life"
                         });
                 });
 
             modelBuilder.Entity("StudentSubject", b =>
                 {
-                    b.Property<int>("StudentsId")
+                    b.Property<int>("StudentId")
                         .HasColumnType("int");
 
-                    b.Property<int>("SubjectsId")
+                    b.Property<int>("SubjectId")
                         .HasColumnType("int");
 
-                    b.HasKey("StudentsId", "SubjectsId");
+                    b.HasKey("StudentId", "SubjectId");
 
-                    b.HasIndex("SubjectsId");
+                    b.HasIndex("SubjectId");
 
                     b.ToTable("StudentSubject");
 
                     b.HasData(
                         new
                         {
-                            StudentsId = 1,
-                            SubjectsId = 1
+                            StudentId = 1,
+                            SubjectId = 1
+                        },
+                        new
+                        {
+                            StudentId = 2,
+                            SubjectId = 1
+                        },
+                        new
+                        {
+                            StudentId = 2,
+                            SubjectId = 2
+                        },
+                        new
+                        {
+                            StudentId = 3,
+                            SubjectId = 2
+                        },
+                        new
+                        {
+                            StudentId = 3,
+                            SubjectId = 3
+                        },
+                        new
+                        {
+                            StudentId = 4,
+                            SubjectId = 3
+                        },
+                        new
+                        {
+                            StudentId = 4,
+                            SubjectId = 4
+                        },
+                        new
+                        {
+                            StudentId = 5,
+                            SubjectId = 1
+                        },
+                        new
+                        {
+                            StudentId = 5,
+                            SubjectId = 4
+                        },
+                        new
+                        {
+                            StudentId = 6,
+                            SubjectId = 2
+                        },
+                        new
+                        {
+                            StudentId = 7,
+                            SubjectId = 3
+                        },
+                        new
+                        {
+                            StudentId = 8,
+                            SubjectId = 4
                         });
                 });
 
@@ -201,13 +380,13 @@ namespace EFCoreClassAugust2023.Migrations
                 {
                     b.HasOne("EFCoreClassAugust2023.Models.Student", null)
                         .WithMany()
-                        .HasForeignKey("StudentsId")
+                        .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("EFCoreClassAugust2023.Models.Subject", null)
                         .WithMany()
-                        .HasForeignKey("SubjectsId")
+                        .HasForeignKey("SubjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
