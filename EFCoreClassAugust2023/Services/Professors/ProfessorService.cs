@@ -30,9 +30,9 @@ namespace EFCoreClassAugust2023.Services.Professors
         public void AddStudent(int studentId, int professorId)
         {
             // Early exists/gaurds
-            if (_context.Professors.Any(p => p.Id == professorId))
+            if (!_context.Professors.Any(p => p.Id == professorId))
                 throw new ProfessorException("Professor does not exist with ID");
-            if (_context.Students.Any(s => s.Id == studentId))
+            if (!_context.Students.Any(s => s.Id == studentId))
                 throw new StudentException("Student does not exist with ID");
 
             // Proceed with "good path"
@@ -62,9 +62,9 @@ namespace EFCoreClassAugust2023.Services.Professors
         public void AddSubject(int subjectId, int professorId)
         {
             // Early exists/gaurds
-            if (_context.Professors.Any(p => p.Id == professorId))
+            if (!_context.Professors.Any(p => p.Id == professorId))
                 throw new ProfessorException("Professor does not exist with ID");
-            if (_context.Subjects.Any(s => s.Id == subjectId))
+            if (!_context.Subjects.Any(s => s.Id == subjectId))
                 throw new SubjectException("Subject does not exist with ID");
 
             // Proceed with "good path"
@@ -142,7 +142,7 @@ namespace EFCoreClassAugust2023.Services.Professors
         /// <exception cref="ProfessorException"></exception>
         public ICollection<Subject> GetSubjects(int id)
         {
-            if (_context.Professors.Any(p => p.Id == id))
+            if (!_context.Professors.Any(p => p.Id == id))
                 throw new ProfessorException("Professor does not exist with the ID");
 
             // Its a smaller SQL statement if we go from subjects (no joining)
