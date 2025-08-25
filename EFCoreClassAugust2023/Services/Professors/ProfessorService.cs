@@ -9,10 +9,11 @@ using System.Threading.Tasks;
 
 namespace EFCoreClassAugust2023.Services.Professors
 {
+
     internal class ProfessorService : IProfessorService
     {
         // Dependency Injection
-        private readonly PostgradDbContext _context;
+        private readonly PostgradDbContext _context; // this is the repository / adapter layer
 
         public ProfessorService(PostgradDbContext context)
         {
